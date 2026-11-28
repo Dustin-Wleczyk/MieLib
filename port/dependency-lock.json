@@ -1,0 +1,32 @@
+[
+  {
+    "path": "at/petrak/hexcasting/hexcasting/1.0.0-dev.2be7109f2771/hexcasting-1.0.0-dev.2be7109f2771.jar",
+    "sha256": "2be7109f2771a73f64ed2399ef512bb42a0dc5a5cff6c60ca4dffbe3a521824c",
+    "provenance": "Historical HexPort Hex Casting compile pin. Preserved exact published-independent build input from earlier qualified MieLib."
+  },
+  {
+    "path": "at/petrak/hexcasting/hexcasting/1.0.0-dev.2be7109f2771/hexcasting-1.0.0-dev.2be7109f2771.pom",
+    "sha256": "2b705904fca213d205d3d4885ccf53c9b70077296d3bac0b9feb16b3f6085ee1",
+    "provenance": "Historical HexPort Hex Casting compile pin. Preserved exact published-independent build input from earlier qualified MieLib."
+  },
+  {
+    "path": "curse/maven/cloth-config-348521/8952995/cloth-config-348521-8952995.jar",
+    "sha256": "24adcf323c6a439226aced11d2cd4f8e6e629b82de6f1c7d71a7b9ba37ebf81d",
+    "provenance": "Original CurseMaven file 8952995 for Cloth Config, with its Maven descriptor."
+  },
+  {
+    "path": "curse/maven/cloth-config-348521/8952995/cloth-config-348521-8952995.pom",
+    "sha256": "9b985baf670e862abefa2d1c6c54159a7877732b9fd92856efb65ba46a162bd8",
+    "provenance": "Original CurseMaven file 8952995 for Cloth Config, with its Maven descriptor."
+  },
+  {
+    "path": "dev/architectury/architectury-neoforge/22.0.5/architectury-neoforge-22.0.5.jar",
+    "sha256": "345aedb76d86a3a068ceffae4d90bb59d7566150b45b61692fe2c070405365a7",
+    "provenance": "Architectury NeoForge 22.0.5, the RC3 runtime provider artifact and its Maven descriptor."
+  },
+  {
+    "path": "dev/architectury/architectury-neoforge/22.0.5/architectury-neoforge-22.0.5.pom",
+    "sha256": "c22caf946765f088344654ee7356066de79cf25acb874cc9dbc0c7e47786955e",
+    "provenance": "Architectury NeoForge 22.0.5, the RC3 runtime provider artifact and its Maven descriptor."
+  }
+]

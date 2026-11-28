@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/xm1221/MieLib.git",
+  "upstream_pin": "57f6a6f1903e0c0db5a92ba5fd952f26f1a8dbf3",
+  "target": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.98",
+    "java": 25
+  },
+  "reference_rc3_sha256": "014bed3d5f99ba8bf607a5287220ba6ddac9406659299f15dc51d9243f75ad40",
+  "reference_rc3_jar": "mielib-neoforge-0.0.3+26.3.1.sha256-014bed3d5f99.jar",
+  "upstream_original_notice_files": {
+    "LICENSE": "308e8d16399733484ca1a34e4d09fff8c0147bd55687868dccf82e68ec85c61e"
+  },
+  "ported_build_root": "port",
+  "preserved_staging_readme": "f7578ac593783f89e09461149d4ca5e4677c120371fa8c3a0639c8c49e049475"
+}

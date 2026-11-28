@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+    id 'org.jetbrains.kotlin.jvm'
+    id 'net.neoforged.moddev'
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+kotlin { jvmToolchain(25) }
+neoForge { version = '26.3.0.98' }
+dependencies {
+    implementation project(':common')
+    compileOnly('at.petrak.hexcasting:hexcasting:' + hexcasting_version)
+    compileOnly 'dev.architectury:architectury-neoforge:22.0.5'
+    compileOnly 'curse.maven:cloth-config-348521:8952995'
+    compileOnly 'thedarkcolour:kotlinforforge-neoforge:6.4.0'
+}
+sourceSets.main.java.exclude("cn/xm1221/MieLib/hexcli/**")
+sourceSets.main.resources.srcDir project(':common').file('src/main/resources')
+sourceSets.main.resources.exclude('architectury.common.json', 'mielib-common.mixins.json', 'mielib.accesswidener')
+tasks.named('jar', Jar) {
+    archiveBaseName = 'mielib-neoforge'
+    from project(':common').sourceSets.main.output.classesDirs
+    from rootProject.file('LICENSE')
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+apply from: rootProject.file('gradle/json-resources.gradle')

@@ -1,0 +1,18 @@
+plugins {
+    id 'java-library'
+    id 'org.jetbrains.kotlin.jvm'
+    id 'net.neoforged.moddev'
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+kotlin { jvmToolchain(25) }
+neoForge { neoFormVersion = '26.3-1' }
+sourceSets.main.java.exclude('cn/xm1221/MieLib/mixin/**', 'cn/xm1221/MieLib/hexcli/**')
+configurations.compileClasspath.exclude group: 'net.neoforged', module: 'mergetool'
+dependencies {
+    compileOnly('at.petrak.hexcasting:hexcasting:' + hexcasting_version)
+    compileOnly 'dev.architectury:architectury-neoforge:22.0.5'
+    compileOnly 'curse.maven:cloth-config-348521:8952995'
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.5.5'
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.3.0'
+}
+sourceSets.main.resources.exclude('architectury.common.json', 'mielib-common.mixins.json', 'mielib.accesswidener')
