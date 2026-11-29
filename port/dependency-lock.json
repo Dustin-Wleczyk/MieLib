@@ -1,13 +1,13 @@
 [
   {
-    "path": "at/petrak/hexcasting/hexcasting/1.0.0-dev.2be7109f2771/hexcasting-1.0.0-dev.2be7109f2771.jar",
-    "sha256": "2be7109f2771a73f64ed2399ef512bb42a0dc5a5cff6c60ca4dffbe3a521824c",
-    "provenance": "Historical HexPort Hex Casting compile pin. Preserved exact published-independent build input from earlier qualified MieLib."
+    "path": "at/petrak/hexcasting/hexcasting/1.0.0+26.3.r34.e4eb6b46ee9b/hexcasting-1.0.0+26.3.r34.e4eb6b46ee9b.jar",
+    "sha256": "e4eb6b46ee9b307ce553542f155f564f3e7b27260ee5ea892a71d88c6d9f519e",
+    "provenance": "Reproducible source build from the HexMod port at https://github.com/Dustin-Wleczyk/HexMod.git (neoforge-26.3)."
   },
   {
-    "path": "at/petrak/hexcasting/hexcasting/1.0.0-dev.2be7109f2771/hexcasting-1.0.0-dev.2be7109f2771.pom",
-    "sha256": "2b705904fca213d205d3d4885ccf53c9b70077296d3bac0b9feb16b3f6085ee1",
-    "provenance": "Historical HexPort Hex Casting compile pin. Preserved exact published-independent build input from earlier qualified MieLib."
+    "path": "at/petrak/hexcasting/hexcasting/1.0.0+26.3.r34.e4eb6b46ee9b/hexcasting-1.0.0+26.3.r34.e4eb6b46ee9b.pom",
+    "sha256": "75933bc29a5414cd78965e98ddcf9eb65dd0cef38ccc49d670e2ae7011df9412",
+    "provenance": "Reproducible source build from the HexMod port at https://github.com/Dustin-Wleczyk/HexMod.git (neoforge-26.3)."
   },
   {
     "path": "curse/maven/cloth-config-348521/8952995/cloth-config-348521-8952995.jar",

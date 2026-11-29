@@ -6,7 +6,7 @@ This is an unofficial Minecraft 26.3 port. Credit for the original project belon
 
 Use JDK 25. From the directory containing this README and the port’s `settings.gradle`, run the Gradle wrapper. The first build downloads tools and dependencies.
 
-Before building, populate `.local-maven/` at the Gradle root with the six files in [the checksum manifest](build-inputs.sha256), keeping their Maven directory structure. They are the JAR and POM for Hex Casting `1.0.0-dev.2be7109f2771`, Architectury NeoForge `22.0.5`, and Cloth Config CurseMaven file `8952995`. The internal workspace supplies these files. On macOS or Linux, verify them with `shasum -a 256 -c build-inputs.sha256`. The Hex Casting compile pin predates the base in the gameplay pack.
+Before building, populate `.local-maven/` at the Gradle root with the six files in [the checksum manifest](build-inputs.sha256), keeping their Maven directory structure. They are the JAR and POM for Hex Casting `1.0.0+26.3.r34.e4eb6b46ee9b`, Architectury NeoForge `22.0.5`, and Cloth Config CurseMaven file `8952995`. The internal workspace supplies these files. On macOS or Linux, verify them with `shasum -a 256 -c build-inputs.sha256`. The Hex Casting compile pin predates the base in the gameplay pack.
 
 ```sh
 ./gradlew :neoforge:jar
@@ -21,3 +21,7 @@ The port requires Minecraft 26.3, NeoForge 26.3.0.98, Hex Casting 1.0.0 or later
 ## Notices
 
 The port includes the project license in its gameplay JAR. [MIT notice](LICENSE)
+
+## Build inputs from public sources
+
+To prepare the locked dependencies from public sources, use the [Hex Casting bootstrap](https://github.com/Dustin-Wleczyk/HexMod/blob/neoforge-26.3/port/README.md#build-from-source) with this port and its producer checkouts. Pass its Maven directory to the documented wrapper command.
