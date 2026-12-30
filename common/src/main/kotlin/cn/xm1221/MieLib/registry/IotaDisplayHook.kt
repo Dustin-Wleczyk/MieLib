@@ -5,7 +5,7 @@ import at.petrak.hexcasting.api.casting.iota.IotaType
 import cn.xm1221.MieLib.Mielib
 import cn.xm1221.MieLib.worker.IotaDisplayWorker
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 
 /**
  * [IotaDisplayWorker] 的注册表。
@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation
 object IotaDisplayHook : HookWorkerRegistry<IotaDisplayWorker>("IotaDisplayHook") {
 
     @JvmStatic
-    fun register(id: ResourceLocation, worker: IotaDisplayWorker) = put(id, worker)
+    fun register(id: Identifier, worker: IotaDisplayWorker) = put(id, worker)
 
     @JvmStatic
     fun hasWorkersFor(iota: Iota): Boolean {

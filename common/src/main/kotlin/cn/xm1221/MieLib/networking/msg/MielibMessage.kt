@@ -1,31 +1,31 @@
 package cn.xm1221.MieLib.networking.msg
 
-import dev.architectury.networking.NetworkChannel
+import dev.architectury.networking.NetworkManager
+import dev.architectury.utils.Env
 import dev.architectury.networking.NetworkManager.PacketContext
 import cn.xm1221.MieLib.Mielib
-import cn.xm1221.MieLib.networking.MielibNetworking
 import cn.xm1221.MieLib.networking.handler.applyOnClient
 import cn.xm1221.MieLib.networking.handler.applyOnServer
-import net.fabricmc.api.EnvType
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.server.level.ServerPlayer
 import java.util.function.Supplier
 
-sealed interface MielibMessage
+sealed interface MielibMessage : CustomPacketPayload
 
 sealed interface MielibMessageC2S : MielibMessage {
     fun sendToServer() {
-        MielibNetworking.CHANNEL.sendToServer(this)
+        NetworkManager.sendToServer(this)
     }
 }
 
 sealed interface MielibMessageS2C : MielibMessage {
     fun sendToPlayer(player: ServerPlayer) {
-        MielibNetworking.CHANNEL.sendToPlayer(player, this)
+        NetworkManager.sendToPlayer(player, this)
     }
 
     fun sendToPlayers(players: Iterable<ServerPlayer>) {
-        MielibNetworking.CHANNEL.sendToPlayers(players, this)
+        NetworkManager.sendToPlayers(players, this)
     }
 }
 
@@ -38,15 +38,15 @@ sealed interface MielibMessageCompanion<T : MielibMessage> {
 
     fun apply(msg: T, supplier: Supplier<PacketContext>) {
         val ctx = supplier.get()
-        when (ctx.env) {
-            EnvType.SERVER, null -> {
+        when (ctx.environment) {
+            Env.SERVER, null -> {
                 Mielib.LOGGER.debug("Server received packet from {}: {}", ctx.player.name.string, this)
                 when (msg) {
                     is MielibMessageC2S -> msg.applyOnServer(ctx)
                     else -> Mielib.LOGGER.warn("Message not handled on server: {}", msg::class)
                 }
             }
-            EnvType.CLIENT -> {
+            Env.CLIENT -> {
                 Mielib.LOGGER.debug("Client received packet: {}", this)
                 when (msg) {
                     is MielibMessageS2C -> msg.applyOnClient(ctx)
@@ -56,7 +56,4 @@ sealed interface MielibMessageCompanion<T : MielibMessage> {
         }
     }
 
-    fun register(channel: NetworkChannel) {
-        channel.register(type, { msg, buf -> msg.encode(buf) }, ::decode, ::apply)
-    }
 }

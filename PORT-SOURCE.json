@@ -11,6 +11,6 @@
   "upstream_original_notice_files": {
     "LICENSE": "308e8d16399733484ca1a34e4d09fff8c0147bd55687868dccf82e68ec85c61e"
   },
-  "ported_build_root": "port",
+  "ported_build_root": ".",
   "preserved_staging_readme": "f7578ac593783f89e09461149d4ca5e4677c120371fa8c3a0639c8c49e049475"
 }

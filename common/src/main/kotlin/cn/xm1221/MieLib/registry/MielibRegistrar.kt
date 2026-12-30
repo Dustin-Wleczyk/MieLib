@@ -2,10 +2,10 @@ package cn.xm1221.MieLib.registry
 
 import dev.architectury.platform.Platform
 import cn.xm1221.MieLib.Mielib
-import net.fabricmc.api.EnvType
+import dev.architectury.utils.Env
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 
 typealias RegistrarEntry<T> = MielibRegistrar<T>.Entry<out T>
 
@@ -21,13 +21,13 @@ abstract class MielibRegistrar<T : Any>(
     private val mutableEntries = mutableSetOf<Entry<out T>>()
     val entries: Set<Entry<out T>> = mutableEntries
 
-    open fun init(registerer: (ResourceLocation, T) -> Unit) {
+    open fun init(registerer: (Identifier, T) -> Unit) {
         if (isInitialized) throw IllegalStateException("$this has already been initialized!")
         isInitialized = true
         for (entry in entries) {
             registerer(entry.id, entry.value)
         }
-        if (Platform.getEnv() == EnvType.CLIENT) {
+        if (Platform.getEnvironment() == Env.CLIENT) {
             initClient()
         }
     }
@@ -36,19 +36,19 @@ abstract class MielibRegistrar<T : Any>(
 
     fun <V : T> register(name: String, builder: () -> V): Entry<V> = register(Mielib.id(name), builder)
 
-    fun <V : T> register(id: ResourceLocation, builder: () -> V): Entry<V> = register(id, lazy {
+    fun <V : T> register(id: Identifier, builder: () -> V): Entry<V> = register(id, lazy {
         if (!isInitialized) throw IllegalStateException("$this has not been initialized!")
         builder()
     })
 
-    fun <V : T> register(id: ResourceLocation, lazyValue: Lazy<V>): Entry<V> = Entry(id, lazyValue).also {
+    fun <V : T> register(id: Identifier, lazyValue: Lazy<V>): Entry<V> = Entry(id, lazyValue).also {
         if (!mutableEntries.add(it)) {
             throw IllegalArgumentException("Duplicate id: $id")
         }
     }
 
     open inner class Entry<V : T>(
-        val id: ResourceLocation,
+        val id: Identifier,
         private val lazyValue: Lazy<V>,
     ) {
         constructor(entry: Entry<V>) : this(entry.id, entry.lazyValue)

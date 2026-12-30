@@ -21,8 +21,7 @@ interface CastingVMEnvAccess {
  *
  * A null [next] is rejected.
  */
-@Suppress("CAST_NEVER_SUCCEEDS")
 fun CastingVM.replaceEnv(next: CastingEnvironment) {
     requireNotNull(next) { "CastingVM.replaceEnv: next environment must not be null" }
-    (this as CastingVMEnvAccess).`mielib$replaceEnv`(next)
+    replaceEnvironment(next)
 }

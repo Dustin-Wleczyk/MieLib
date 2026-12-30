@@ -1,20 +1,15 @@
 package cn.xm1221.MieLib.neoforge
 
 import cn.xm1221.MieLib.Mielib
-import cn.xm1221.MieLib.neoforge.datagen.NeoForgeMielibDatagen
+import cn.xm1221.MieLib.bindRegistryPlatform
+import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
-import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 
 @Mod(Mielib.MODID)
-class NeoForgeMielib {
+class NeoForgeMielib(bus: IEventBus) {
     init {
-        // Architectury 13 on NeoForge reads the bus from ModContainer; there is no
-        // dev.architectury.platform.forge.EventBuses on this loader.
-        MOD_BUS.apply {
-            addListener(NeoForgeMielibClient::init)
-            addListener(NeoForgeMielibDatagen::init)
-            addListener(NeoForgeMielibServer::init)
-        }
+        bindRegistryPlatform(NeoForgeRegistryPlatform(bus))
+        bus.addListener(NeoForgeMielibServer::init)
         Mielib.init()
     }
 }

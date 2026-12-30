@@ -2,13 +2,13 @@ package cn.xm1221.MieLib.registry
 
 import cn.xm1221.MieLib.Mielib
 import cn.xm1221.MieLib.worker.PriorityWorker
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import java.util.concurrent.ConcurrentHashMap
 
 /**
  * [PriorityWorker] 的通用注册表。
  *
- * 注册键为 [ResourceLocation] id。同 id **允许覆盖**：后注册的 worker 替换先前的，
+ * 注册键为 [Identifier] id。同 id **允许覆盖**：后注册的 worker 替换先前的，
  * 并打一条 [Mielib.LOGGER] 警告，便于排查意外覆盖。
  *
  * 执行顺序由 [PriorityWorker.priority] 决定（升序，数字越小越先），
@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap
  * 因此渲染热路径上不会重复排序。
  */
 abstract class HookWorkerRegistry<W : PriorityWorker>(private val hookName: String) {
-    private val workers = ConcurrentHashMap<ResourceLocation, W>()
+    private val workers = ConcurrentHashMap<Identifier, W>()
 
     @Volatile
     private var cachedOrder: List<W>? = null
@@ -25,7 +25,8 @@ abstract class HookWorkerRegistry<W : PriorityWorker>(private val hookName: Stri
      * 注册一个 worker。同 [id] 已存在时覆盖旧注册，并打警告日志。
      * 注册会使排序缓存失效。
      */
-    protected fun put(id: ResourceLocation, worker: W) {
+    @Synchronized
+    protected fun put(id: Identifier, worker: W) {
         val previous = workers.put(id, worker)
         cachedOrder = null
         if (previous != null) {
@@ -39,13 +40,13 @@ abstract class HookWorkerRegistry<W : PriorityWorker>(private val hookName: Stri
     }
 
     /** 快照所有 worker，按 [PriorityWorker.priority] 升序排序，同优先级按 id 字符串稳定排序（带缓存）。 */
+    @Synchronized
     fun ordered(): List<W> {
         cachedOrder?.let { return it }
         val sorted = workers.entries
             .sortedWith(compareBy({ it.value.priority }, { it.key.toString() }))
             .map { it.value }
-        cachedOrder = sorted
-        return sorted
+        return java.util.List.copyOf(sorted).also { cachedOrder = it }
     }
 
     /** 当前是否没有注册任何 worker。 */

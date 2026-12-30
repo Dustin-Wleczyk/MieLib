@@ -2,19 +2,19 @@ package cn.xm1221.MieLib.registry
 
 import at.petrak.hexcasting.api.casting.eval.CastResult
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM
+import at.petrak.hexcasting.api.casting.eval.vm.InstructionInterceptor
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
 import at.petrak.hexcasting.api.casting.iota.Iota
 import cn.xm1221.MieLib.worker.CastingVMCall
 import cn.xm1221.MieLib.worker.CastingVMWorker
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 
 /**
  * [CastingVMWorker] 的注册表。
  *
- * 全进程只有 `CastingVMMixin` 一处 `@WrapMethod` 挂在
- * `CastingVM.executeInner`；其它模组只能通过 [register] 扩展，不能再次 wrap 同一方法。
+ * MieLib installs one Hex instruction interceptor. Addons register workers here.
  *
  * 执行流水线：
  * 1. 快照所有 worker，按 [CastingVMWorker.priority] 升序排序，同优先级按 id 字符串稳定排序。
@@ -28,7 +28,7 @@ import net.minecraft.server.level.ServerLevel
  *    After 中的 `cancel` 表示采用当前 `result` 并停止后续 After，同样不会再次调用原方法。
  * 5. 返回 `result`；缺失则抛出 [IllegalStateException]。
  *
- * 注册键为 [ResourceLocation] id。同 id **允许覆盖**：后注册的 worker 替换先前的，
+ * 注册键为 [Identifier] id。同 id **允许覆盖**：后注册的 worker 替换先前的，
  * 并打一条 [Mielib.LOGGER] 警告，便于排查意外覆盖。
  */
 object CastingVMHook : HookWorkerRegistry<CastingVMWorker>("CastingVMHook") {
@@ -37,7 +37,7 @@ object CastingVMHook : HookWorkerRegistry<CastingVMWorker>("CastingVMHook") {
      * 注册一个 worker。同 [id] 已存在时覆盖旧注册，并打警告日志。
      */
     @JvmStatic
-    fun register(id: ResourceLocation, worker: CastingVMWorker) = put(id, worker)
+    fun register(id: Identifier, worker: CastingVMWorker) = put(id, worker)
 
     /** 供 mixin 调用；语义见类 KDoc。 */
     @JvmStatic
@@ -48,7 +48,27 @@ object CastingVMHook : HookWorkerRegistry<CastingVMWorker>("CastingVMHook") {
         original: Operation<CastResult>,
         vm: CastingVM,
     ): CastResult {
+        return runWorkers(iota, world, cont, vm) { original.call(iota, world, cont) }
+    }
+
+    @JvmStatic
+    fun intercept(
+        vm: CastingVM,
+        iota: Iota,
+        world: ServerLevel,
+        cont: SpellContinuation,
+        original: InstructionInterceptor.Original,
+    ): CastResult = runWorkers(iota, world, cont, vm, original::execute)
+
+    private inline fun runWorkers(
+        iota: Iota,
+        world: ServerLevel,
+        cont: SpellContinuation,
+        vm: CastingVM,
+        original: () -> CastResult,
+    ): CastResult {
         val chain = ordered()
+        if (chain.isEmpty()) return original()
 
         var call = CastingVMCall()
 
@@ -61,7 +81,7 @@ object CastingVMHook : HookWorkerRegistry<CastingVMWorker>("CastingVMHook") {
 
         // —— Original：整个流水线最多调用一次 ——
         if (!call.cancelled && call.result == null) {
-            call.setResult(original.call(iota, world, cont))
+            call.setResult(original())
         } else if (call.cancelled) {
             requireNotNull(call.result) {
                 "CastingVMHook: before-cancel without result; use CastingVMCall.cancel(result)"

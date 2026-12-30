@@ -6,18 +6,17 @@ Please do not open pull requests here. Send proposed upstream changes to the ori
 
 ## Build and install
 
-From a local checkout of the neoforge-26.3 branch, use a Java 25 JDK and the wrapper in port/. The first build downloads ordinary Gradle and NeoForge dependencies.
+From a local checkout of the neoforge-26.3 branch, use a Java 25 JDK and the included wrapper. The first build downloads ordinary Gradle and NeoForge dependencies.
 
-Set HEXPORT_MAVEN to the absolute path of the extracted internal foundation kit’s maven/ directory, or place the exact files in port/.local-maven/. The build verifies their SHA-256 hashes against the [input lock](port/dependency-lock.json). The six-file input pin uses the historical HexPort compile build, the original Architectury provider, and the original Cloth Config provider. The former is currently an internal build input. [Architectury publisher](https://modrinth.com/mod/architectury-api/version/dZ7iNvS4) · [Cloth Config publisher](https://www.curseforge.com/minecraft/mc-mods/cloth-config/files/8952995)
+Set HEXPORT_MAVEN to the absolute path of the extracted internal foundation kit’s maven/ directory, or place the exact files in .local-maven/. The build verifies their SHA-256 hashes against the [input lock](dependency-lock.json). The six-file input pin uses the historical HexPort compile build, the original Architectury provider, and the original Cloth Config provider. The former is currently an internal build input. [Architectury publisher](https://modrinth.com/mod/architectury-api/version/dZ7iNvS4) · [Cloth Config publisher](https://www.curseforge.com/minecraft/mc-mods/cloth-config/files/8952995)
 
 ```sh
-cd port
 ./gradlew "-PhexLocalMaven=${HEXPORT_MAVEN:?Set HEXPORT_MAVEN to the extracted maven directory}" :neoforge:jar
 ```
 
-In PowerShell, run `cd port` followed by `.\gradlew.bat "-PhexLocalMaven=$env:HEXPORT_MAVEN" :neoforge:jar`. The gameplay mod JAR is under `port/neoforge/build/libs/`. Hex Casting 1.0.0 or later, Kotlin for Forge 6.4.0 or later, Architectury API 22.0.5 or later and Cloth Config 26.3.159 or later. Its privately staged compile base is Hex Casting 1.0.0+26.3.r34.e4eb6b46ee9b.
+In PowerShell, run `.\gradlew.bat "-PhexLocalMaven=$env:HEXPORT_MAVEN" :neoforge:jar`. The gameplay mod JAR is under `neoforge/build/libs/`. Hex Casting 1.0.0 or later, Kotlin for Forge 6.4.0 or later, Architectury API 22.0.5 or later and Cloth Config 26.3.159 or later. Its privately staged compile base is Hex Casting 1.0.0+26.3.r35.2c710261421d.
 
-The source checkout retains the original license files and credits. The gameplay JAR includes its project notice. [Port build notes](port/README.md) · [Build provenance](port/PORT-SOURCE.json)
+The source checkout retains the original license files and credits. The gameplay JAR includes its project notice. [Port build notes](BUILD.md) · [Build provenance](PORT-SOURCE.json)
 
 ## Original upstream documentation
 

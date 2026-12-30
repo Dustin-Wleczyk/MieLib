@@ -2,7 +2,6 @@
 
 package cn.xm1221.MieLib
 
-import dev.architectury.injectables.annotations.ExpectPlatform
 import cn.xm1221.MieLib.registry.MielibRegistrar
 
 fun initRegistries(vararg registries: MielibRegistrar<*>) {
@@ -11,7 +10,17 @@ fun initRegistries(vararg registries: MielibRegistrar<*>) {
     }
 }
 
-@ExpectPlatform
 fun <T : Any> initRegistry(registrar: MielibRegistrar<T>) {
-    throw AssertionError()
+    platform.register(registrar)
+}
+
+interface RegistryPlatform {
+    fun <T : Any> register(registrar: MielibRegistrar<T>)
+}
+
+private lateinit var platform: RegistryPlatform
+
+fun bindRegistryPlatform(registryPlatform: RegistryPlatform) {
+    check(!::platform.isInitialized) { "MieLib registry platform already bound" }
+    platform = registryPlatform
 }
