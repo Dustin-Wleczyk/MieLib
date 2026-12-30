@@ -14,7 +14,7 @@ Set HEXPORT_MAVEN to the absolute path of the extracted internal foundation kitâ
 ./gradlew "-PhexLocalMaven=${HEXPORT_MAVEN:?Set HEXPORT_MAVEN to the extracted maven directory}" :neoforge:jar
 ```
 
-In PowerShell, run `.\gradlew.bat "-PhexLocalMaven=$env:HEXPORT_MAVEN" :neoforge:jar`. The gameplay mod JAR is under `neoforge/build/libs/`. Hex Casting 1.0.0 or later, Kotlin for Forge 6.4.0 or later, Architectury API 22.0.5 or later and Cloth Config 26.3.159 or later. Its privately staged compile base is Hex Casting 1.0.0+26.3.r35.2c710261421d.
+In PowerShell, run `.\gradlew.bat "-PhexLocalMaven=$env:HEXPORT_MAVEN" :neoforge:jar`. The gameplay mod JAR is under `neoforge/build/libs/`. Hex Casting 1.0.0 or later, Kotlin for Forge 6.4.0 or later, Architectury API 22.0.5 or later and Cloth Config 26.3.159 or later. Its privately staged compile base is Hex Casting 1.0.0+26.3.r35.8c7ca0dc8cf1.
 
 The source checkout retains the original license files and credits. The gameplay JAR includes its project notice. [Port build notes](BUILD.md) Â· [Build provenance](PORT-SOURCE.json)
 
